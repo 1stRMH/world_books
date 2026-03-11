@@ -29,7 +29,7 @@ class MainWindow(QMainWindow):
     Author = self.txt_author.text()
     Year = (self.txt_year.text())
     Price = (self.txt_price.text())
-    Copy = (self.txt_Copy.text())
+    Copy = (self.txt_copy.text())
 
 
     sql = 'insert into book(NameBook, Author, Year, Price, Copy) values(?, ?, ?, ?, ?)'
@@ -76,7 +76,7 @@ class MainWindow(QMainWindow):
     self.txt_author.setText(self.WorldBooks.item(row, 2).text())
     self.txt_year.setText(self.WorldBooks.item(row, 3).text())
     self.txt_price.setText(self.WorldBooks.item(row, 4).text())
-    self.txt_Copy.setText(self.WorldBooks.item(row, 5).text())
+    self.txt_copy.setText(self.WorldBooks.item(row, 5).text())
 
     self.btn_update.setEnabled(True)
     self.btn_delete.setEnabled(True)
@@ -88,7 +88,7 @@ class MainWindow(QMainWindow):
 
   def update_book(self):
     price = int(self.txt_price.text())
-    copy = int(self.txt_Copy.text())
+    copy = int(self.txt_copy.text())
     sql = 'update book set Price = ?,Copy = ? where id = ?'
     values = (price,copy, self.id)
 
@@ -129,7 +129,7 @@ class MainWindow(QMainWindow):
     self.txt_author.setText('')
     self.txt_year.setText('')
     self.txt_price.setText('')
-    self.txt_Copy.setText('')
+    self.txt_copy.setText('')
 
     self.txt_namebook.setEnabled(True)
     self.txt_author.setEnabled(True)
